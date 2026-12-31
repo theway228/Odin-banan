@@ -872,7 +872,7 @@
     });
 
     textEl.addEventListener('input', () => {
-      node.text = textEl.textContent;
+      node.text = textEl.innerText.replace(/\r\n/g, '\n');
       resolveLocalOverlaps(node.id);
       saveToStorage();
     });
